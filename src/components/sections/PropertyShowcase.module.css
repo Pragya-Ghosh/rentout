@@ -1,0 +1,246 @@
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.showcase + .showcase {
+  margin-top: clamp(72px, 10vw, 140px);
+}
+
+/* ---------- Gallery ---------- */
+.gallery {
+  position: relative;
+  padding-bottom: 14%;
+}
+
+.primary {
+  aspect-ratio: 4 / 3.3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+}
+
+.secondary {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  aspect-ratio: 1 / 1.1;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 8px solid var(--paper);
+  box-shadow: var(--shadow-soft);
+}
+
+.badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: grid;
+  gap: 2px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(10, 31, 27, 0.72);
+  backdrop-filter: blur(8px);
+  color: var(--gold-300);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.badge b {
+  color: var(--white);
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Details ---------- */
+.tag {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.name {
+  margin-top: 12px;
+  font-size: clamp(38px, 5vw, 60px);
+  color: var(--green-800);
+}
+
+.address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.address svg {
+  color: var(--gold-500);
+  flex-shrink: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 30px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.stats div {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.stats dt {
+  min-width: 4.2ch;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 8vw, 40px);
+  color: var(--green-800);
+  line-height: 1;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (min-width: 560px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line);
+  }
+  .stats div {
+    display: block;
+    padding: 18px 8px 16px 0;
+    border-bottom: 0;
+  }
+  .stats div + div {
+    padding-left: 18px;
+    border-left: 1px solid var(--line);
+  }
+  .stats dt {
+    min-width: 0;
+    font-size: clamp(28px, 3.4vw, 40px);
+  }
+  .stats dd {
+    margin-top: 8px;
+    letter-spacing: 0.08em;
+  }
+}
+
+.description {
+  margin-top: 26px;
+  font-size: 18px;
+  color: #4a5651;
+}
+
+.features {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.features svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  padding: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--gold-100);
+  color: var(--gold-600);
+}
+
+.rates {
+  display: grid;
+  gap: 1px;
+  margin: 32px 0 28px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.rate {
+  padding: 20px 22px;
+  background: var(--cream);
+}
+
+.rateTitle {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.rateRow {
+  display: flex;
+  gap: 32px;
+}
+
+.rateRow small {
+  display: block;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.rateRow strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 26px;
+  color: var(--green-800);
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 560px) {
+  .rates {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Desktop two-column ---------- */
+@media (min-width: 960px) {
+  .showcase {
+    grid-template-columns: 1.05fr 1fr;
+    gap: clamp(56px, 7vw, 110px);
+  }
+  .secondary {
+    right: -4%;
+  }
+  .flipped .gallery {
+    order: 2;
+  }
+  .flipped .secondary {
+    right: auto;
+    left: -4%;
+  }
+  .flipped .badge {
+    left: auto;
+    right: 20px;
+  }
+}

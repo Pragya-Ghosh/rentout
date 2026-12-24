@@ -1,0 +1,92 @@
+.bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lift);
+  color: var(--ink);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 14px 16px;
+  background: var(--white);
+  cursor: pointer;
+  transition: background-color 0.25s var(--ease);
+}
+
+.field:focus-within,
+.field:hover {
+  background: var(--cream);
+}
+
+.field span {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.field input,
+.field select {
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--green-800);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+}
+
+.field input:focus-visible,
+.field select:focus-visible {
+  outline: none;
+}
+
+.submit {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px 28px;
+  border: 0;
+  background: var(--green-800);
+  color: var(--white);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease);
+}
+
+.submit:hover {
+  background: var(--green-700);
+}
+
+@media (min-width: 400px) {
+  .field input,
+  .field select {
+    font-size: 18px;
+  }
+}
+
+@media (min-width: 960px) {
+  .bar {
+    grid-template-columns: 1.1fr 1.1fr 0.7fr 1.3fr auto;
+  }
+  .submit {
+    grid-column: auto;
+    padding-inline: 32px;
+  }
+}

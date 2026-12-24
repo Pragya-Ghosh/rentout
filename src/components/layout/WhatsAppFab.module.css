@@ -1,0 +1,51 @@
+.fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--white);
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #1fa855;
+  box-shadow: 0 14px 30px -10px rgba(10, 31, 27, 0.6);
+  transition: transform 0.3s var(--ease);
+}
+
+.icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #1fa855;
+  opacity: 0.5;
+  animation: pulse 2.6s ease-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.fab:hover .icon {
+  transform: scale(1.06);
+}
+
+/* Desktop has the Book Now button and the hero enquiry bar, so no FAB there. */
+@media (min-width: 900px) {
+  .fab {
+    display: none;
+  }
+}
